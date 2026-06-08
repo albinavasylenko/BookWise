@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Профіль — BookWise{% endblock %}
+
+{% block content %}
+<div class="page-heading mb-4">
+    <h1>Профіль</h1>
+    <p class="text-muted">Користувач: <strong>{{ user.username }}</strong></p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <section class="profile-panel h-100">
+            <h2 class="h5">Оцінені книги</h2>
+            {% for rating in ratings %}
+                <div class="profile-item">
+                    <a href="{% url 'book_detail' rating.book.pk %}">{{ rating.book.title }}</a>
+                    <span>★ {{ rating.rating }}</span>
+                </div>
+            {% empty %}
+                <p class="text-muted mb-0">Ви ще не оцінювали книги.</p>
+            {% endfor %}
+        </section>
+    </div>
+    <div class="col-lg-4">
+        <section class="profile-panel h-100">
+            <h2 class="h5">Обране</h2>
+            {% for favorite in favorites %}
+                <div class="profile-item">
+                    <a href="{% url 'book_detail' favorite.book.pk %}">{{ favorite.book.title }}</a>
+                </div>
+            {% empty %}
+                <p class="text-muted mb-0">В обраному поки немає книг.</p>
+            {% endfor %}
+        </section>
+    </div>
+    <div class="col-lg-4">
+        <section class="profile-panel h-100">
+            <h2 class="h5">Прочитані</h2>
+            {% for read in read_books %}
+                <div class="profile-item">
+                    <a href="{% url 'book_detail' read.book.pk %}">{{ read.book.title }}</a>
+                </div>
+            {% empty %}
+                <p class="text-muted mb-0">Прочитані книги ще не додано.</p>
+            {% endfor %}
+        </section>
+    </div>
+</div>
+{% endblock %}

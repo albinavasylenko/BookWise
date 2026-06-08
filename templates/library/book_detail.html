@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }} — BookWise{% endblock %}
+
+{% block content %}
+<article class="detail-card">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="detail-cover">{{ book.title|slice:":1" }}</div>
+        </div>
+        <div class="col-md-8">
+            <h1 class="mb-2">{{ book.title }}</h1>
+            <p class="text-muted mb-3">{{ book.author.name }} · {{ book.publication_year }}</p>
+            <div class="mb-3">
+                {% for genre in book.genres.all %}
+                    <span class="badge rounded-pill text-bg-light">{{ genre.name }}</span>
+                {% endfor %}
+            </div>
+            <p>{{ book.description }}</p>
+            {% if book.author.bio %}
+                <p class="text-muted">{{ book.author.bio }}</p>
+            {% endif %}
+            <div class="rating-box mb-4">Середній рейтинг: <strong>★ {{ book.average_rating }}</strong></div>
+
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <div class="action-panel h-100">
+                        <h2 class="h5">Оцінити книгу</h2>
+                        {% if user.is_authenticated %}
+                            <form method="post" class="d-flex gap-2 align-items-end">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="rate">
+                                <div class="flex-grow-1">{{ form.rating.label_tag }}{{ form.rating }}</div>
+                                <button class="btn btn-primary" type="submit">Зберегти</button>
+                            </form>
+                            {% if user_rating %}
+                                <p class="small text-muted mt-2 mb-0">Ваша оцінка: {{ user_rating.rating }}</p>
+                            {% endif %}
+                        {% else %}
+                            <p class="mb-0 text-muted">Увійдіть, щоб оцінити книгу.</p>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="action-panel h-100">
+                        <h2 class="h5">Дії</h2>
+                        {% if user.is_authenticated %}
+                            <form method="post" class="d-grid gap-2">
+                                {% csrf_token %}
+                                <button class="btn btn-outline-primary" name="action" value="favorite" type="submit">
+                                    {% if is_favorite %}Прибрати з обраного{% else %}Додати в обране{% endif %}
+                                </button>
+                                <button class="btn btn-outline-secondary" name="action" value="read" type="submit" {% if is_read %}disabled{% endif %}>
+                                    {% if is_read %}Уже прочитано{% else %}Позначити як прочитану{% endif %}
+                                </button>
+                            </form>
+                        {% else %}
+                            <a class="btn btn-primary" href="{% url 'login' %}">Увійти</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</article>
+{% endblock %}

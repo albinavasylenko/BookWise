@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Мої рекомендації — BookWise{% endblock %}
+
+{% block content %}
+<div class="page-heading mb-4">
+    <h1>Мої рекомендації</h1>
+    <p class="text-muted">Добірка формується на основі ваших високих оцінок, жанрів, авторів і популярності книг.</p>
+</div>
+
+{% if show_popular %}
+    <div class="empty-state mb-4">
+        Щоб отримати персональні рекомендації, оцініть кілька книг на 4 або 5. Поки що показано популярні книги з каталогу.
+    </div>
+    <div class="row g-4">
+        {% for book in popular_books %}
+            <div class="col-md-6 col-xl-3">
+                <article class="mini-card h-100">
+                    <h2 class="h5">{{ book.title }}</h2>
+                    <p class="text-muted mb-2">{{ book.author.name }}</p>
+                    <p class="small">★ {{ book.average_rating }}</p>
+                    <a class="btn btn-outline-primary btn-sm" href="{% url 'book_detail' book.pk %}">Переглянути</a>
+                </article>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="row g-4">
+        {% for item in recommendations %}
+            <div class="col-md-6">
+                <article class="recommend-card h-100">
+                    <div class="d-flex justify-content-between gap-3">
+                        <div>
+                            <h2 class="h5 mb-1">{{ item.book.title }}</h2>
+                            <p class="text-muted mb-2">{{ item.book.author.name }} · {{ item.book.publication_year }}</p>
+                        </div>
+                        <span class="score-pill">{{ item.score }}</span>
+                    </div>
+                    <p class="small text-muted">{{ item.book.description|truncatewords:24 }}</p>
+                    <div class="mb-3">
+                        {% for reason in item.reasons %}
+                            <span class="badge rounded-pill text-bg-light">{{ reason }}</span>
+                        {% endfor %}
+                    </div>
+                    <a class="btn btn-outline-primary btn-sm" href="{% url 'book_detail' item.book.pk %}">Детальніше</a>
+                </article>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="empty-state">Наразі немає нових рекомендацій. Спробуйте оцінити більше книг у каталозі.</div>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}

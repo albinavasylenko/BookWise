@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}BookWise — головна{% endblock %}
+
+{% block content %}
+<section class="hero rounded-4 p-5 mb-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="badge text-bg-light mb-3">Рекомендації на основі вподобань</span>
+            <h1 class="display-5 fw-bold mb-3">BookWise допомагає знайти наступну цікаву книгу</h1>
+            <p class="lead mb-4">Оцінюйте прочитані книги, додавайте улюблене до обраного та отримуйте прості персональні рекомендації за жанрами, авторами й рейтингами.</p>
+            <div class="d-flex gap-3 flex-wrap">
+                <a class="btn btn-primary btn-lg" href="{% url 'book_list' %}">Перейти до каталогу</a>
+                <a class="btn btn-outline-primary btn-lg" href="{% url 'recommendations' %}">Мої рекомендації</a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="hero-panel">
+                <div class="hero-book"></div>
+                <h2 class="h4 mb-2">Персональний вибір</h2>
+                <p class="mb-0 text-muted">Система аналізує книги, які користувач оцінив високо, і підбирає схожі варіанти з каталогу.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="feature-card h-100">
+            <h2 class="h5">Персональні рекомендації</h2>
+            <p>Добірки формуються за улюбленими жанрами, авторами та середніми оцінками книг.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card h-100">
+            <h2 class="h5">Каталог книг</h2>
+            <p>Зручний пошук, фільтр за жанром і сортування за рейтингом або роком видання.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card h-100">
+            <h2 class="h5">Збереження вподобань</h2>
+            <p>Користувач може оцінювати книги, додавати їх в обране та позначати прочитаними.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
